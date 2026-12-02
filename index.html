@@ -33,10 +33,11 @@ a{color:inherit;text-decoration:none}
 /* ---------- HERO ---------- */
 .hero{position:fixed;inset:0;overflow:hidden;background:var(--linen)}
 .bg{position:absolute;inset:-2%;background:var(--linen) url(assets/bg.jpg) center/cover;will-change:transform}
-.band{position:absolute;left:0;right:0;bottom:calc(var(--u)*-125);height:calc(var(--u)*566);
-  background-image:url(assets/band.webp),url(assets/band.webp),url(assets/band.webp);
-  background-size:calc(var(--u)*1005) 100%;background-repeat:no-repeat;
-  background-position:0 0,calc(var(--u)*915) 0,calc(var(--u)*1830) 0;will-change:transform,clip-path}
+.band{position:absolute;left:0;right:0;bottom:calc(var(--u)*6.6);height:calc(var(--u)*306);overflow:hidden}
+.band i{position:absolute;top:0;bottom:0;left:calc(var(--u)*-916.5);right:0;
+  background:url(assets/band-tile.webp) calc(var(--u)*2.62) 0/calc(var(--u)*916.5) 100% repeat-x;
+  animation:drift 48s linear infinite;will-change:transform}
+@keyframes drift{to{transform:translateX(calc(var(--u)*916.5))}}
 .stage{position:absolute;left:0;bottom:0;width:calc(var(--u)*1920);height:calc(var(--u)*1080)}
 .stage-r{left:auto;right:0;pointer-events:none}.stage-r>*{pointer-events:auto}.stage-r .wire{pointer-events:none}
 .hoodie-wrap{position:absolute;right:0;bottom:0;height:100vh;width:max(calc(100vh * 16 / 9),calc(var(--u)*1920));overflow:hidden;pointer-events:none}
@@ -141,14 +142,14 @@ a{color:inherit;text-decoration:none}
   .menu{width:40px;height:40px}.cart{height:40px;font-size:12px;padding:0 5px 0 14px}.cart i{width:30px;height:30px}.cart svg{width:13px;height:13px}
   .menu span:first-child{top:17px;width:16px;right:11px}.menu span:last-child{top:22px;width:10px;right:11px}
   .logo b{font-size:15px}.logo span{font-size:9px}
-  .band{bottom:calc(var(--u)*-160)}
+  .band{bottom:calc(var(--u)*-28.4)}
   .hot{left:auto;right:calc(var(--u)*300);top:auto;bottom:calc(var(--u)*200)}
   .card{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--u)*280);transform-origin:50% 100%}
   .thumb{height:calc(var(--u)*300)}
   .thumb div{background-size:cover;background-position:center}
   .wire{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.band i{animation:none}}
 </style>
 </head>
 <body>
@@ -160,7 +161,7 @@ a{color:inherit;text-decoration:none}
 
 <main class="hero" id="hero">
   <div class="bg" id="bg"></div>
-  <div class="band" id="band"></div>
+  <div class="band" id="band"><i></i></div>
   <div class="hoodie-wrap" id="hw"><img class="hoodie" id="hoodie" src="assets/hoodie.webp" alt="Дівчина в чорному худі з вишитою червоною восьмикутною зіркою на капюшоні"></div>
 
   <header class="nav">
@@ -207,7 +208,7 @@ const stitches=$$('#star g');
 const glyphs=$$('#ethno .gl');
 
 /* --- preload images --- */
-const srcs=['assets/bg.jpg','assets/hoodie.webp','assets/band.webp','assets/strip.webp','assets/thumb.jpg'];
+const srcs=['assets/bg.jpg','assets/hoodie.webp','assets/band-tile.webp','assets/strip.webp','assets/thumb.jpg'];
 let loaded=0;
 const ready=Promise.all(srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{loaded++;r()};i.src=s;})));
 
@@ -277,6 +278,7 @@ function intro(){
     .to('#author',{opacity:1,duration:.8},2)
     .to('#hot',{scale:1,duration:.8,ease:'back.out(2.2)'},2.1)
     .add(pulse,2.6)
+    .add(()=>gsap.to('#hoodie',{scale:1.022,duration:7,ease:'sine.inOut',yoyo:true,repeat:-1,transformOrigin:'72% 100%'}),2.4)
     .add(()=>{ intro.done=true; movePill($('.links a.on'),0); },2.2);
   return tl;
 }
@@ -322,12 +324,6 @@ const cta=$('#cta'), mx=gsap.quickTo(cta,'x',{duration:.6,ease:'power3'}), my=gs
 cta.addEventListener('mousemove',e=>{const r=cta.getBoundingClientRect();mx((e.clientX-r.left-r.width/2)*.18);my((e.clientY-r.top-r.height/2)*.3)});
 cta.addEventListener('mouseleave',()=>{mx(0);my(0)});
 
-/* --- subtle depth parallax --- */
-if(!RM && matchMedia('(pointer:fine)').matches){
-  const L=[['#hoodie',14],['#band',-6],['#ethno',-4],['#bg',4]].map(([s,k])=>[gsap.quickTo(s,'x',{duration:1.2,ease:'power3'}),gsap.quickTo(s,'y',{duration:1.2,ease:'power3'}),k]);
-  addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5;
-    L.forEach(([qx,qy,k])=>{qx(nx*k);qy(ny*k*.6)})});
-}
 
 /* --- reduced motion: show everything --- */
 if(RM){ $('#loader').remove(); $('#star').remove();
