@@ -37,7 +37,8 @@ a{color:inherit;text-decoration:none}
   background-image:url(assets/band.webp),url(assets/band.webp),url(assets/band.webp);
   background-size:calc(var(--u)*1005) 100%;background-repeat:no-repeat;
   background-position:0 0,calc(var(--u)*915) 0,calc(var(--u)*1830) 0;will-change:transform,clip-path}
-.stage{position:absolute;left:50%;bottom:0;width:calc(var(--u)*1920);height:calc(var(--u)*1080);transform:translateX(-50%)}
+.stage{position:absolute;left:0;bottom:0;width:calc(var(--u)*1920);height:calc(var(--u)*1080)}
+.stage-r{left:auto;right:0;pointer-events:none}.stage-r>*{pointer-events:auto}.stage-r .wire{pointer-events:none}
 .hoodie-wrap{position:absolute;right:0;bottom:0;height:100vh;width:max(calc(100vh * 16 / 9),calc(var(--u)*1920));overflow:hidden;pointer-events:none}
 .hoodie{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom;will-change:transform}
 
@@ -130,7 +131,7 @@ a{color:inherit;text-decoration:none}
   :root{--u:calc(100vw / 820)}
   .links{display:none}
   .nav{top:24px;left:20px;right:20px}
-  .stage{left:0;transform:none;width:100%;height:100%}
+  .stage{left:0;transform:none;width:100%;height:100%}.stage-r{right:0}
   .eyebrow{left:24px;top:calc(var(--u)*200)}
   .title{left:24px;top:calc(var(--u)*244);width:calc(100% - 48px);height:auto;aspect-ratio:713/122}
   .row{left:24px;top:calc(var(--u)*400);width:calc(100% - 48px);flex-direction:column;align-items:flex-start;gap:calc(var(--u)*40)}
@@ -185,6 +186,8 @@ a{color:inherit;text-decoration:none}
     <blockquote class="quote mono" id="quote"><span class="line"><span>Дай, Боже, нам любити Україну понад</span></span><span class="line"><span>усе сьогодні — маючи, щоб не довелося</span></span><span class="line"><span>потім гірко любити — втративши</span></span></blockquote>
     <p class="author mono" id="author">— Вʼячеслав Чорновіл</p>
 
+  </div>
+  <div class="stage stage-r">
     <svg class="wire" id="wire" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><path id="wp" d="M1125 900 L1091 865" vector-effect="non-scaling-stroke"/></svg>
     <article class="card" id="card" aria-hidden="true">
       <div class="thumb"><div id="tim" role="img" aria-label="Чорне худі Ruta з вишивкою"></div></div>
